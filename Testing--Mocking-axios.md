@@ -33,4 +33,38 @@ export default mockAxios;
 > We creating a file, if you run your tests now, you will see that the axios will now be testing since it is executed. Lookout for some gotcha you moments. 
 
 ### Attention
-Since 
+Since we are mocking globally axios, the execution will take place **synchronously** which will affect the components that rely on backend data being return as an **array[]**. To address such issue, we have to define the global scope for `.get` method of axios to always return a list of data as an array. Note that this will be overidden with your custom mock response. All we do is add this line to `__mock__/aios.js` file before exporting
+
+```js
+mockAxios.get = jest.fn(() => Promise.resolve({ data: { data: [] } }));
+```
+After that you can be assured that your tests will pass.
+
+### Custom return for specific test
+You can customize the value to be returned on specific test inside the `it` call or using the `beforeEach` to affect the whole testSuite. We are looking at three scenarios and where we applied that in our app. On each file where you want to customize the return value. You have to import the actual axios. To differentiate that since `axios` has a default export, we are importing like this
+```js
+import mockAxios from "axios"
+```
+
+#### Inside the `it` call
+Testing errors `Requests with status code above 400`
+```js
+mockAxios.post.mockImplementationOnce(() => {
+      return Promise.reject({
+        status: 400,
+        data: { data: { message: 'Email not found' } }
+      });
+    });
+```
+Testing success
+```js
+    mockAxios.post.mockImplementationOnce(() => {
+      return Promise.resolve({
+        status: 200,
+        data: { data: { message: 'Link is sent' } }
+      });
+    });
+```
+
+### Handling errors (Gotcha you moments)
+> To be added as we solve those
