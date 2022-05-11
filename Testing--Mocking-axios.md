@@ -4,9 +4,13 @@ I will not be diving much into testing, which is another topic. I will focus on 
 
 ## Content
 > Getting started
+
 > Jest setup
+
 > Mocking setup
+
 > Raise errors in return
+
 > Returning specific responses
 
 ## Getting started
